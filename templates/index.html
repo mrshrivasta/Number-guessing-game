@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="game-card" aria-labelledby="game-title">
+            <div class="top-line">
+                <div>
+                    <p class="tiny-label">Flask mini project</p>
+                    <h1 id="game-title">Number Guessing Game</h1>
+                </div>
+                <button class="theme-btn" id="themeToggle" type="button">Light</button>
+            </div>
+
+            <p class="intro">Guess the hidden number.</p>
+            <p class="quiet">Your previous games stay in this browser only.</p>
+
+            <div class="mode-row" aria-label="Difficulty">
+                {% for key, mode in difficulties.items() %}
+                    <button class="mode-btn{% if key == 'medium' %} active{% endif %}" data-mode="{{ key }}" type="button">
+                        {{ mode.label }}
+                        <span>{{ mode.min }}-{{ mode.max }}</span>
+                    </button>
+                {% endfor %}
+            </div>
+
+            <form class="guess-form" id="guessForm" novalidate>
+                <label for="guessInput">Your guess</label>
+                <div class="guess-line">
+                    <input id="guessInput" name="guess" inputmode="numeric" autocomplete="off" placeholder="Try 42">
+                    <button id="guessBtn" type="submit">Guess</button>
+                </div>
+                <p class="form-note" id="rangeNote">Start with a number between 1 and 100.</p>
+            </form>
+
+            <div class="status-box" aria-live="polite">
+                <span class="dot" id="statusDot"></span>
+                <p id="feedback">No guesses yet.</p>
+            </div>
+
+            <div class="stats-row">
+                <div>
+                    <span class="stat-label">Attempts left</span>
+                    <strong id="attemptsLeft">10</strong>
+                </div>
+                <div>
+                    <span class="stat-label">Used</span>
+                    <strong id="attemptsUsed">0</strong>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button class="plain-btn" id="restartBtn" type="button">Restart game</button>
+                <button class="plain-btn" id="copyBtn" type="button" disabled>Copy result</button>
+            </div>
+
+            <section class="history-wrap" aria-labelledby="history-title">
+                <div class="section-head">
+                    <h2 id="history-title">Browser history</h2>
+                    <button class="link-btn" id="clearHistoryBtn" type="button">Clear</button>
+                </div>
+                <ul id="historyList" class="history-list"></ul>
+            </section>
+        </section>
+
+        <section class="notes-panel" aria-labelledby="how-title">
+            <h2 id="how-title">How it works</h2>
+            <p>The server generates a random number within the selected difficulty range. The game compares your guess and provides hints.</p>
+            <pre><code>import random
+
+secret = random.randint(1, 100)
+
+if guess == secret:
+    print("Correct")</code></pre>
+
+            <h2>FAQ</h2>
+            <details>
+                <summary>How does the random number work?</summary>
+                <p>Flask asks Python's random module for a number inside the current difficulty range.</p>
+            </details>
+            <details>
+                <summary>Is the number regenerated every game?</summary>
+                <p>Yes. Restarting or changing difficulty creates a fresh secret number on the server.</p>
+            </details>
+            <details>
+                <summary>Why are attempts limited?</summary>
+                <p>It keeps the round short and makes the hints matter a little.</p>
+            </details>
+            <details>
+                <summary>Does the browser save history online?</summary>
+                <p>No. Results are stored with localStorage in this browser only.</p>
+            </details>
+            <details>
+                <summary>Can I play on mobile?</summary>
+                <p>Yes. The layout is small-screen friendly and the input uses a numeric keyboard where supported.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>Built with Flask and vanilla JavaScript.</span>
+        <span>Built by Karanam Shrivasta</span>
+        <a href="https://github.com/mrshrivasta" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/karanam-shrivasta/" target="_blank" rel="noreferrer">LinkedIn</a>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
